@@ -556,3 +556,54 @@ body[data-page="prod"] .product-layout>.frame img{width:100%;max-height:560px;ob
  #lines .bbr-cart-pill .remove{grid-column:1/-1;justify-self:end}
 }
 @media(prefers-reduced-motion:reduce){.footer-share-btn,#lines .bbr-cart-pill,#lines .bbr-cart-pill:before,#lines .bbr-cart-pill .remove{transition:none!important}}
+
+
+/* BBR featured product campaign + direct checkout */
+.bbr-hero-offer{padding:clamp(24px,5vw,64px) 0;background:radial-gradient(circle at 8% 20%,rgba(16,186,215,.2),transparent 34%),linear-gradient(125deg,#031a36,#062b50 58%,#061a35);color:#fff;overflow:hidden}
+.bbr-offer-wrap{width:min(1160px,calc(100% - 32px));margin:auto;display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);align-items:center;gap:clamp(22px,4vw,52px)}
+.bbr-offer-copy{padding:clamp(4px,2vw,20px) 0}
+.bbr-offer-kicker{display:inline-block;color:#69d9ef;font:900 10px Montserrat,sans-serif;letter-spacing:.2em;margin-bottom:12px}
+.bbr-offer-copy h2{font:900 clamp(29px,4.2vw,52px)/1.04 Montserrat,sans-serif;letter-spacing:-.055em;margin:0 0 15px;color:#fff}
+.bbr-offer-copy>p{max-width:510px;color:#d7e7f3;font-size:14px;line-height:1.75;margin:0 0 16px}
+.bbr-offer-price{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:18px 0}
+.bbr-offer-price del{color:#9cb4c7;font-size:14px}
+.bbr-offer-price strong{font:900 clamp(28px,4vw,42px) Montserrat,sans-serif;color:#ffcf4b}
+.bbr-offer-price strong small{font-size:13px}
+.bbr-offer-price>span{padding:6px 9px;border-radius:5px;background:#d93225;color:#fff;font:900 9px Montserrat,sans-serif;letter-spacing:.1em}
+.bbr-offer-copy ul{padding:0;margin:0 0 23px;list-style:none;display:grid;gap:9px;color:#e5f0f6;font-size:12px}
+.bbr-offer-copy li:before{content:"✓";display:inline-grid;place-items:center;width:19px;height:19px;margin-right:9px;border-radius:50%;background:#0c7f99;color:white;font-weight:900}
+.bbr-buy-now{position:relative;isolation:isolate;min-height:58px;padding:0 clamp(25px,4vw,42px);border:2px solid #ffb22d;border-radius:10px;background:linear-gradient(180deg,#ff7133 0%,#ed351d 52%,#bd160d 100%);color:#fff;font:1000 16px Montserrat,sans-serif;letter-spacing:.045em;text-shadow:0 2px 2px rgba(90,0,0,.4);box-shadow:0 7px 0 #80160d,0 12px 28px rgba(255,70,24,.38),inset 0 2px 0 rgba(255,255,255,.5);cursor:pointer;transition:transform .16s,filter .2s,box-shadow .2s}
+.bbr-buy-now:before{content:"";position:absolute;z-index:-1;inset:3px;border-radius:6px;border-top:1px solid rgba(255,255,255,.6);pointer-events:none}
+.bbr-buy-now:hover{filter:brightness(1.12);transform:translateY(-2px);box-shadow:0 9px 0 #80160d,0 17px 32px rgba(255,70,24,.48)}
+.bbr-buy-now:active{transform:translateY(4px);box-shadow:0 2px 0 #80160d,0 5px 14px rgba(255,70,24,.35)}
+.bbr-offer-note{display:block;max-width:430px;margin-top:16px;color:#9bb4c9;font-size:9px;line-height:1.6}
+.bbr-offer-image{padding:8px;border:1px solid rgba(123,218,241,.5);border-radius:17px;background:linear-gradient(135deg,rgba(255,255,255,.16),rgba(255,255,255,.03));box-shadow:0 22px 65px rgba(0,0,0,.3),0 0 34px rgba(20,176,219,.12)}
+.bbr-offer-image img{display:block;width:100%;height:auto;max-height:680px;object-fit:contain;border-radius:10px}
+.bbr-direct-modal[hidden]{display:none}
+.bbr-direct-modal{position:fixed;z-index:1000;inset:0;display:grid;place-items:center;padding:14px}
+.bbr-direct-backdrop{position:absolute;inset:0;background:rgba(1,10,22,.78);backdrop-filter:blur(7px)}
+.bbr-direct-card{position:relative;z-index:1;width:min(490px,100%);max-height:min(92vh,850px);overflow:auto;padding:25px;border:1px solid #e4bc51;border-radius:17px;background:linear-gradient(145deg,#fff,#f6f4ec);color:#171a1c;box-shadow:0 28px 90px rgba(0,0,0,.45);animation:bbrDirectIn .35s cubic-bezier(.2,.8,.2,1)}
+@keyframes bbrDirectIn{from{opacity:0;transform:translateY(20px) scale(.97)}to{opacity:1;transform:none}}
+.bbr-direct-close{position:absolute;right:13px;top:10px;width:35px;height:35px;border:0;border-radius:50%;background:#eee9dc;color:#333;font-size:25px;cursor:pointer}
+.bbr-direct-card h2{font:900 25px/1.12 Montserrat,sans-serif;margin:0 34px 10px 0}
+.bbr-direct-product{font-size:12px;line-height:1.6;color:#555;margin:0 0 16px}
+.bbr-direct-product strong{color:#a51e17}
+#bbr-direct-form{display:grid;gap:9px}
+#bbr-direct-form label{font:800 10px Montserrat,sans-serif;color:#42443f;margin-top:4px}
+#bbr-direct-form input,#bbr-direct-form textarea{width:100%;box-sizing:border-box;padding:12px 13px;border:1px solid #d8d4c8;border-radius:8px;background:#fff;color:#171717;font:500 13px Montserrat,sans-serif;outline:none}
+#bbr-direct-form input:focus,#bbr-direct-form textarea:focus{border-color:#bd9a3c;box-shadow:0 0 0 3px rgba(212,175,55,.15)}
+.bbr-direct-qty{display:flex;align-items:center;justify-content:center;gap:23px;padding:8px;border:1px solid #e2d7b8;border-radius:9px;background:#fff}
+.bbr-direct-qty button{width:38px;height:38px;border:0;border-radius:7px;background:#092b4a;color:#fff;font-size:22px;cursor:pointer}
+.bbr-direct-qty output{min-width:25px;text-align:center;font:900 18px Montserrat,sans-serif}
+.bbr-direct-total{margin:0;padding:12px;border-radius:8px;background:#f0ead8;color:#333;font-size:12px}
+.bbr-direct-total strong{float:right;color:#a51e17;font-size:15px}
+.bbr-direct-error{min-height:15px;margin:0;color:#bd251b;font-size:11px}
+.bbr-submit-buy{width:100%;min-height:52px;font-size:13px}
+#bbr-direct-form>small,.bbr-direct-success small{color:#777;font-size:9px;line-height:1.6}
+.bbr-direct-success{text-align:center;padding:22px 4px 4px}
+.bbr-direct-success h3{font:900 25px Montserrat,sans-serif;margin:12px 0 8px}
+.bbr-direct-success p{color:#315c42;font-weight:800}
+.bbr-success-mark{display:grid;place-items:center;width:58px;height:58px;margin:auto;border-radius:50%;background:#e1f2e5;color:#247b50;font-size:30px;font-weight:900}
+.bbr-success-close{display:block;width:100%;margin-top:18px;padding:13px;border:0;border-radius:8px;background:#092b4a;color:#fff;font:800 11px Montserrat,sans-serif}
+@media(max-width:760px){.bbr-offer-wrap{grid-template-columns:1fr;gap:21px}.bbr-offer-copy{order:2}.bbr-offer-image{order:1}.bbr-offer-image img{max-height:none}.bbr-offer-copy h2{font-size:32px}.bbr-offer-copy>p{font-size:12px}.bbr-buy-now{width:100%}}
+@media(prefers-reduced-motion:reduce){.bbr-buy-now,.bbr-direct-card{animation:none!important;transition:none!important}}
