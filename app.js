@@ -110,6 +110,13 @@ function foot() {
     <div class="footer-legal"><p>Privacidad: utilizamos los datos facilitados únicamente para gestionar tu solicitud, contactar contigo y coordinar el pedido y su entrega. No envíes información personal que no sea necesaria.</p><p>Información de compra: los precios se muestran en FCFA. La disponibilidad y las condiciones de entrega se confirman antes de coordinar el envío.</p><p class="copyright">© ${new Date().getFullYear()} BBR™ · Todos los derechos reservados.</p></div>
     <div class="footer-share"><span class="footer-share-kicker">COMPARTE BBR</span><strong>Una buena solución merece ser compartida.</strong><p>Invita a tus amigos y familiares a descubrir nuestra tienda online.</p><button class="footer-share-btn" type="button" data-share-site>↗ Compartir página web</button><small>Soluciones inteligentes. Una vida mejor. 🇬🇶</small></div>
     <div class="footer-founder"><span>Fundador</span><strong>Gabriel Bueriberi</strong></div>
+    <section class="footer-team" aria-label="Colaboradores y equipo BBR">
+      <div class="footer-team-heading"><span class="footer-team-kicker">EL EQUIPO DETRÁS DE BBR</span><h3>Colaboradores &amp; Staff</h3><p>Personas que forman parte de este proyecto.</p></div>
+      <div class="footer-team-members">
+        <div class="footer-team-member"><span class="footer-team-number">01</span><strong>Juan José Nguema Alene</strong><small>Colaborador · Staff BBR</small></div>
+        <div class="footer-team-member"><span class="footer-team-number">02</span><strong>Adrián Migero Bayo</strong><small>Colaborador · Staff BBR</small></div>
+      </div>
+    </section>
   </div>`;
 }
 function productImages(p) {
