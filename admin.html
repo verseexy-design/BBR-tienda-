@@ -143,6 +143,16 @@ button.danger-reset{background:linear-gradient(120deg,#8d243c,#b23a50);border-co
 const API='https://script.google.com/macros/s/AKfycbzB5B_RkVLstaF6SQ74WMmVae53P4TRMBO4xQ9oB3JIGYcxeHhRrD5Bqc1YK6l3I5fLfQ/exec';
 const $=id=>document.getElementById(id), money=n=>Number(n||0).toLocaleString('es-ES')+' XAF';
 let pin='',timer=null;
+const LOCAL_RESET_KEY='bbr_view_local_reset_v1';
+function applyLocalReset(d){
+ const base=JSON.parse(localStorage.getItem(LOCAL_RESET_KEY)||'null');if(!base)return d;
+ ['grossSales','orders','clients','pending','visitorsToday','viewsToday','uniqueVisitors','productViews','completed','units'].forEach(k=>{if(typeof d.metrics[k]==='number')d.metrics[k]=Math.max(0,d.metrics[k]-(Number(base.metrics?.[k])||0));});
+ d.metrics.averageTicket=d.metrics.orders?d.metrics.grossSales/d.metrics.orders:0;
+ d.recent=(d.recent||[]).filter(o=>!base.recentIds?.includes(String(o.id)));
+ const old=Object.fromEntries((base.salesChart||[]).map(x=>[x.day,Number(x.total)||0]));
+ d.salesChart=(d.salesChart||[]).map(x=>({...x,total:Math.max(0,(Number(x.total)||0)-(old[x.day]||0))})).filter(x=>x.total>0);
+ d.resetAt=base.at;return d;
+}
 function safe(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
 function requestStats(){
   return new Promise((resolve,reject)=>{
@@ -159,8 +169,8 @@ function requestStats(){
 async function load(){
   $('error').textContent='';$('enter').disabled=true;
   try{
-    const d=await requestStats();if(!d.ok)throw new Error(d.error||'No se pudieron cargar los datos.');
-    const m=d.metrics;
+    let d=await requestStats();if(!d.ok)throw new Error(d.error||'No se pudieron cargar los datos.');
+    d=applyLocalReset(d);const m=d.metrics;
     sessionStorage.setItem('bbr_view_pin',pin);$('login').hidden=true;$('dashboard').style.display='block';$('logout').hidden=false;
     $('sales').textContent=money(m.grossSales);$('gross').textContent=money(m.grossSales);
     $('orders').textContent=m.orders;$('clients').textContent=m.clients;$('pending').textContent=m.pending;
@@ -192,14 +202,16 @@ $('sales-card').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){
 function updateTestMode(){const enabled=localStorage.getItem('bbr_test_mode')==='1';$('test-mode').textContent='MODO PRUEBA: '+(enabled?'ACTIVADO':'DESACTIVADO');$('test-mode').classList.toggle('test-active',enabled);}
 $('test-mode').onclick=()=>{const enabled=localStorage.getItem('bbr_test_mode')==='1';localStorage.setItem('bbr_test_mode',enabled?'0':'1');updateTestMode();$('tool-status').textContent=enabled?'Los próximos pedidos de este navegador volverán a contarse como pedidos de cliente.':'Los próximos pedidos enviados desde este navegador se marcarán como PRUEBA y no sumarán al valor comercial.';};
 updateTestMode();
-$('reset-sales').onclick=()=>{
- if(!confirm('¿Establecer ahora un nuevo punto de partida? Los pedidos y correos anteriores NO se borrarán, pero dejarán de sumar en los indicadores comerciales.'))return;
- const callback='BBRReset_'+Date.now();
- const script=document.createElement('script');
- window[callback]=data=>{delete window[callback];script.remove();$('tool-status').textContent=data.ok?'✓ '+data.message:(data.error||'No se pudo restablecer.');if(data.ok)load();};
- script.onerror=()=>{$('tool-status').textContent='No se pudo conectar con Apps Script.';delete window[callback];script.remove();};
- script.src=API+'?action=resetStats&confirm=1&pin='+encodeURIComponent(pin)+'&callback='+callback+'&t='+Date.now();
- document.body.appendChild(script);
+$('reset-sales').onclick=async()=>{
+ if(!confirm('¿Reiniciar las estadísticas en ESTE iPhone? Los pedidos y correos no se borrarán. El reinicio solo se verá en este navegador.'))return;
+ $('reset-sales').disabled=true;$('tool-status').textContent='Preparando el nuevo punto de partida…';
+ try{
+  const d=await requestStats();if(!d.ok)throw new Error(d.error||'No se pudieron leer las estadísticas.');
+  localStorage.setItem(LOCAL_RESET_KEY,JSON.stringify({at:new Date().toISOString(),metrics:d.metrics||{},recentIds:(d.recent||[]).map(o=>String(o.id)),salesChart:d.salesChart||[]}));
+  $('tool-status').textContent='✓ Estadísticas reiniciadas en este iPhone. El historial de pedidos sigue intacto.';
+  await load();
+ }catch(e){$('tool-status').textContent=e.message;}
+ finally{$('reset-sales').disabled=false;}
 };
 document.addEventListener('click',e=>{if(e.target.closest('button')){try{const A=window.AudioContext||window.webkitAudioContext;if(!A)return;const a=new A(),o=a.createOscillator(),g=a.createGain();o.type='sine';o.frequency.value=620;g.gain.value=.025;o.connect(g);g.connect(a.destination);o.start();o.stop(a.currentTime+.045);o.onended=()=>a.close();}catch(_){}}});
 
