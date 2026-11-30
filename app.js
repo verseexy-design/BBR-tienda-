@@ -110,13 +110,7 @@ function foot() {
     <div class="footer-legal"><p>Privacidad: utilizamos los datos facilitados únicamente para gestionar tu solicitud, contactar contigo y coordinar el pedido y su entrega. No envíes información personal que no sea necesaria.</p><p>Información de compra: los precios se muestran en FCFA. La disponibilidad y las condiciones de entrega se confirman antes de coordinar el envío.</p><p class="copyright">© ${new Date().getFullYear()} BBR™ · Todos los derechos reservados.</p></div>
     <div class="footer-share"><span class="footer-share-kicker">COMPARTE BBR</span><strong>Una buena solución merece ser compartida.</strong><p>Invita a tus amigos y familiares a descubrir nuestra tienda online.</p><button class="footer-share-btn" type="button" data-share-site>↗ Compartir página web</button><small>Soluciones inteligentes. Una vida mejor. 🇬🇶</small></div>
     <div class="footer-founder"><span>Fundador</span><strong>Gabriel Bueriberi</strong></div>
-    <section class="footer-team" aria-label="Colaboradores y equipo BBR">
-      <div class="footer-team-heading"><span class="footer-team-kicker">EL EQUIPO DETRÁS DE BBR</span><h3>Colaboradores &amp; Staff</h3><p>Personas que forman parte de este proyecto.</p></div>
-      <div class="footer-team-members">
-        <div class="footer-team-member"><span class="footer-team-number">01</span><strong>Juan José Nguema Alene</strong><small>Colaborador · Staff BBR</small></div>
-        <div class="footer-team-member"><span class="footer-team-number">02</span><strong>Adrián Migero Bayo</strong><small>Colaborador · Staff BBR</small></div>
-      </div>
-    </section>
+    <div class="footer-credits" aria-label="Colaboradores BBR"><span>Con la colaboración de</span><p>Juan José Nguema Alene <i>·</i> Adrián Migero Bayo</p></div>
   </div>`;
 }
 function productImages(p) {
@@ -133,7 +127,7 @@ function productImages(p) {
 }
 function card(p) {
   const accent=p.id==='clip-antirronquidos-silicona'?'#D84A43':'#D4AF37';
-  const offer=p.oferta?'<span class="offer-badge">OFERTA</span>':'';
+  const offer=p.oferta?'<span class="offer-badge">✦ OFERTA</span>':'<span class="bbr-curated-badge">✧ SELECCIÓN BBR</span>';
   const prices=p.precioAnterior?'<span class="price-line"><del>'+fmt(p.precioAnterior)+'</del><strong class="price">'+fmt(p.precio)+'</strong></span>':'<span class="price">'+fmt(p.precio)+'</span>';
   const images=productImages(p);
   return `<article class="card product-card bbr-product-tile" data-product="${p.id}" tabindex="0" role="link" aria-label="Abrir ${p.nombre}" style="--product-accent:${accent}">
@@ -199,8 +193,16 @@ function qtyBox(el,get,set,min=1) {
 function homePage(){ const mount=$('#feat'); if(!mount)return; mount.innerHTML=PRODUCTS.map(card).join('')||'<p class="bbr-empty-products">Estamos preparando nuevos productos para BBR.</p>'; bindProductTiles(mount); }
 
 // Animación táctil para móviles: respuesta inmediata al tocar cada producto.
-document.addEventListener('pointerdown',e=>{const card=e.target.closest('.product-card');if(card)card.classList.add('is-tapped');const cartItem=e.target.closest('.bbr-cart-pill');if(cartItem)cartItem.classList.add('is-touched');});
+document.addEventListener('pointerdown',e=>{const card=e.target.closest('.product-card');if(card){const r=card.getBoundingClientRect();card.style.setProperty('--touch-x',((e.clientX-r.left)/r.width*100)+'%');card.style.setProperty('--touch-y',((e.clientY-r.top)/r.height*100)+'%');card.classList.add('is-tapped');}const cartItem=e.target.closest('.bbr-cart-pill');if(cartItem)cartItem.classList.add('is-touched');});
 ['pointerup','pointercancel','pointerleave'].forEach(type=>document.addEventListener(type,e=>{const card=e.target.closest&&e.target.closest('.product-card');if(card)card.classList.remove('is-tapped');const cartItem=e.target.closest&&e.target.closest('.bbr-cart-pill');if(cartItem)cartItem.classList.remove('is-touched');}));
+function initBackToTop(){
+  if(document.querySelector('.bbr-back-top'))return;
+  const button=document.createElement('button');button.className='bbr-back-top';button.type='button';button.setAttribute('aria-label','Volver al principio');button.innerHTML='<span aria-hidden="true">↑</span><small>ARRIBA</small>';
+  document.body.appendChild(button);
+  const update=()=>button.classList.toggle('is-visible',window.scrollY>520);
+  window.addEventListener('scroll',update,{passive:true});update();
+  button.addEventListener('click',()=>window.scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'}));
+}
 function catalogPage(){ const mount=$('#list'); if(!mount)return; mount.innerHTML=PRODUCTS.map(card).join('')||'<p>Próximamente añadiremos productos.</p>';bindProductTiles(mount); }
 function productPage() {
   const p=prod(new URLSearchParams(location.search).get('id')),mount=$('#pd');
@@ -230,7 +232,7 @@ function orderPage() {
   draw();
 }
 document.addEventListener('DOMContentLoaded',()=>{
-  head();foot();trackBBRVisit();
+  head();foot();initBackToTop();trackBBRVisit();
   const routes={home:homePage,cat:catalogPage,prod:productPage,ped:orderPage,account:()=>{}};
   (routes[document.body.dataset.page]||(()=>{}))();
 
