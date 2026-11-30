@@ -49,12 +49,58 @@ footer{color:#77736a}
 @media(max-width:700px){.card:hover,.panel:hover{transform:none}.card:active,.panel:active{transform:scale(.97)}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}}
 
+
+/* BBR VIEW — COLD FUTURE CONTROL ROOM */
+:root{--cold:#64e8ff;--ice:#9bbcff;--bg:#050b18;--panel:#0b1729;--line:rgba(119,190,255,.18);--muted:#8ea4bd;--white:#edf7ff}
+body{background:radial-gradient(ellipse at 15% -10%,rgba(0,202,255,.18),transparent 34%),radial-gradient(ellipse at 90% 20%,rgba(85,95,255,.17),transparent 32%),linear-gradient(145deg,#030813,#071427 55%,#080e20);background-attachment:fixed;color:#edf7ff}
+.wrap{max-width:1320px}
+.top{border-color:rgba(112,196,255,.2)}
+.logo{color:#f0f8ff;text-shadow:0 0 25px rgba(64,210,255,.2)}
+.logo span,.gold{color:#64e8ff}
+.sub,.muted,.intro{color:#8eaac7}
+.badge{background:rgba(17,46,78,.65);border-color:rgba(100,232,255,.45);color:#8deeff}
+.login,.card,.panel,.tablebox{background:linear-gradient(145deg,rgba(12,29,51,.95),rgba(7,17,33,.94));border:1px solid rgba(105,196,255,.2);box-shadow:0 16px 42px rgba(0,0,0,.28),inset 0 1px 0 rgba(255,255,255,.04);backdrop-filter:blur(16px)}
+.card,.panel{border-radius:16px}
+.login h2,h1,.section h2,.panel h3{color:#edf7ff}
+input{background:#071326;color:#fff;border-color:#2a4d70}
+input:focus{border-color:#64e8ff;box-shadow:0 0 0 4px rgba(100,232,255,.13)}
+button{background:linear-gradient(120deg,#087d9e,#1757a5 55%,#4434a0);background-size:180% 100%;border:1px solid rgba(133,234,255,.7);color:#fff;border-radius:9px;box-shadow:0 7px 22px rgba(0,164,255,.18),inset 0 1px 0 rgba(255,255,255,.25)}
+button:hover{background-position:100% 0;box-shadow:0 10px 28px rgba(0,164,255,.28);transform:translateY(-3px)}
+button:active{transform:scale(.96)}
+button.ghost{background:rgba(14,37,64,.85);color:#9defff;border-color:rgba(100,232,255,.42);box-shadow:none}
+button.ghost:hover{background:#0b3452;color:white}
+.card:before,.panel:before{background:linear-gradient(115deg,transparent 15%,rgba(82,222,255,.12) 48%,transparent 78%)}
+.card:hover,.panel:hover{border-color:rgba(100,232,255,.65);box-shadow:0 20px 46px rgba(0,0,0,.32),0 0 24px rgba(28,179,255,.09)}
+.value{color:#f1f9ff}
+.label{color:#91acc8}
+.hint,.line span{color:#8da6c0}
+.line{border-color:rgba(119,190,255,.13)}
+th{color:#7ceaff;background:#0d2139}
+td{color:#dcecff;border-color:rgba(119,190,255,.12)}
+tbody tr:hover{background:rgba(25,111,157,.12)}
+.notice{background:rgba(11,31,52,.9);border-color:rgba(100,232,255,.28);color:#a9c7df}
+footer{color:#718da9}
+.sales-card{cursor:pointer;outline:none;position:relative}
+.sales-card:after{content:"↗ VER ANÁLISIS";display:block;margin-top:12px;color:#64e8ff;font-size:9px;font-weight:900;letter-spacing:1px}
+.sales-card:focus-visible{box-shadow:0 0 0 3px rgba(100,232,255,.35)}
+.admin-tools{margin-top:34px;padding:22px;border:1px solid rgba(100,232,255,.25);border-radius:18px;background:linear-gradient(135deg,rgba(10,31,55,.96),rgba(12,19,45,.96));box-shadow:0 20px 55px rgba(0,0,0,.22);display:grid;grid-template-columns:1fr auto;gap:16px;align-items:center}
+.admin-tools h2{margin:7px 0;color:#f1f8ff;font-size:18px}
+.admin-tools p{margin:0;color:#8faac4;font-size:10px;line-height:1.7}
+.tool-kicker{font-size:9px;letter-spacing:2px;color:#64e8ff;font-weight:900}
+.tool-actions{display:flex;flex-wrap:wrap;gap:10px;justify-content:flex-end}
+button.danger-reset{background:linear-gradient(120deg,#8d243c,#b23a50);border-color:#ff9baa;color:#fff;box-shadow:0 7px 22px rgba(202,45,78,.22)}
+.tool-status{grid-column:1/-1!important;min-height:15px;color:#a2eaff!important}
+.floating-widget{position:fixed;right:16px;bottom:18px;z-index:8;padding:10px 13px;border:1px solid rgba(100,232,255,.28);border-radius:12px;background:rgba(5,20,38,.88);color:#8deeff;font-size:9px;letter-spacing:.8px;box-shadow:0 10px 30px rgba(0,0,0,.3);backdrop-filter:blur(12px);animation:floatBbr 5s ease-in-out infinite}
+@keyframes floatBbr{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+@media(max-width:700px){.admin-tools{grid-template-columns:1fr}.tool-actions{justify-content:stretch}.tool-actions button{width:100%}.floating-widget{right:9px;bottom:9px;opacity:.88}}
+@media(prefers-reduced-motion:reduce){.floating-widget{animation:none}}
+
 </style></head><body><main class="wrap">
 <header class="top"><div><div class="logo">BBR <span>VIEW</span></div><div class="sub">PANEL PRIVADO · GUINEA ECUATORIAL 🇬🇶</div></div><button id="logout" class="ghost" hidden>CERRAR SESIÓN</button></header>
 <section id="login" class="login"><h2>Acceso de administrador</h2><p>Introduce tu clave privada para consultar la actividad real de la tienda.</p><input id="pin" type="password" inputmode="numeric" maxlength="6" placeholder="••••••"><button id="enter" style="width:100%">ENTRAR AL PANEL</button><div id="error" class="error"></div></section>
 <section id="dashboard"><h1>Resumen de BBR</h1><p class="intro">Datos de pedidos y visitas registrados por la tienda. Actualización manual con el botón de recarga.</p>
 <div class="grid">
-<div class="card"><div class="label">VALOR DE PEDIDOS</div><div id="sales" class="value gold">—</div><div class="hint">Ventas solicitadas · XAF</div></div>
+<div class="card sales-card" id="sales-card" role="link" tabindex="0" aria-label="Abrir análisis detallado de transacciones"><div class="label">VALOR DE PEDIDOS</div><div id="sales" class="value gold">—</div><div class="hint">Ventas solicitadas · XAF</div></div>
 <div class="card"><div class="label">PEDIDOS</div><div id="orders" class="value">—</div><div class="hint">Pedidos recibidos</div></div>
 <div class="card"><div class="label">CLIENTES</div><div id="clients" class="value">—</div><div class="hint">Clientes distintos</div></div>
 <div class="card"><div class="label">POR GESTIONAR</div><div id="pending" class="value">—</div><div class="hint">Pedidos no completados</div></div>
@@ -67,8 +113,14 @@ footer{color:#77736a}
 <div class="content"><div class="panel"><h3>Productos más vistos</h3><div id="topproducts"><div class="line">Sin datos todavía</div></div></div><div class="panel"><h3>Resumen de pedidos</h3><div class="line"><span>Pedidos completados</span><strong id="completed">—</strong></div><div class="line"><span>Unidades solicitadas</span><strong id="units">—</strong></div><div class="line"><span>Importe medio por pedido</span><strong id="average">—</strong></div><div class="line"><span>Importe total solicitado</span><strong class="gold" id="gross">—</strong></div></div></div>
 <div class="section"><h2>Transacciones / pedidos recientes</h2><span class="muted">ÚLTIMOS 50</span></div>
 <div class="tablebox"><table><thead><tr><th>CÓDIGO / FECHA</th><th>CLIENTE</th><th>CONTACTO</th><th>PRODUCTO</th><th>UNIDADES</th><th>IMPORTE</th><th>ESTADO</th></tr></thead><tbody id="recent"><tr><td colspan="7" class="empty">Cargando...</td></tr></tbody></table></div>
+<div class="admin-tools">
+  <div><span class="tool-kicker">CONTROL DEL PANEL</span><h2>Centro de control BBR</h2><p>Reinicia el periodo de estadísticas sin borrar los correos ni el historial de pedidos.</p></div>
+  <div class="tool-actions"><button id="test-mode" class="ghost" type="button">MODO PRUEBA: DESACTIVADO</button><button id="reset-sales" class="danger-reset" type="button">↺ RESTABLECER VALOR DE PEDIDOS</button></div>
+  <p class="tool-status" id="tool-status" aria-live="polite"></p>
+</div>
 <div class="notice"><b>Importante:</b> estos importes son el valor de los pedidos, no dinero cobrado ni beneficio neto. Como BBR cobra contra entrega, el ingreso real se confirma cuando recibes el pago. Para calcular beneficio neto hacen falta el coste de compra y los gastos de transporte de cada producto. Las visitas se cuentan de forma anónima mediante un identificador guardado en el navegador; no se muestran nombres ni datos personales de visitantes.</div>
-</section><footer>BBR · Soluciones inteligentes. Una vida mejor. 🇬🇶</footer></main>
+</section><footer>BBR · Soluciones inteligentes. Una vida mejor. 🇬🇶</footer><div class="floating-widget">● BBR INTELLIGENCE · MALABO</div>
+</main>
 <script>
 const API='https://script.google.com/macros/s/AKfycbzB5B_RkVLstaF6SQ74WMmVae53P4TRMBO4xQ9oB3JIGYcxeHhRrD5Bqc1YK6l3I5fLfQ/exec';
 const $=id=>document.getElementById(id), money=n=>Number(n||0).toLocaleString('es-ES')+' XAF';
@@ -91,7 +143,7 @@ async function load(){
   try{
     const d=await requestStats();if(!d.ok)throw new Error(d.error||'No se pudieron cargar los datos.');
     const m=d.metrics;
-    $('login').hidden=true;$('dashboard').style.display='block';$('logout').hidden=false;
+    sessionStorage.setItem('bbr_view_pin',pin);$('login').hidden=true;$('dashboard').style.display='block';$('logout').hidden=false;
     $('sales').textContent=money(m.grossSales);$('gross').textContent=money(m.grossSales);
     $('orders').textContent=m.orders;$('clients').textContent=m.clients;$('pending').textContent=m.pending;
     $('visitors').textContent=m.visitorsToday;$('views').textContent=m.viewsToday;$('allvisitors').textContent=m.uniqueVisitors;$('productviews').textContent=m.productViews;
@@ -104,7 +156,7 @@ async function load(){
 $('enter').onclick=()=>{pin=$('pin').value.trim();if(/^\d{6}$/.test(pin))load();else $('error').textContent='Introduce una clave de 6 números.';};
 $('pin').addEventListener('keydown',e=>{if(e.key==='Enter')$('enter').click();});
 $('refresh').onclick=load;
-$('logout').onclick=()=>{pin='';$('pin').value='';$('dashboard').style.display='none';$('login').hidden=false;$('logout').hidden=true;};
+$('logout').onclick=()=>{pin='';sessionStorage.removeItem('bbr_view_pin');$('pin').value='';$('dashboard').style.display='none';$('login').hidden=false;$('logout').hidden=true;};
 
 // Respuesta táctil y animación breve al tocar tarjetas y paneles.
 document.querySelectorAll('.card,.panel').forEach(el=>{
@@ -115,5 +167,22 @@ document.querySelectorAll('.card,.panel').forEach(el=>{
     window.setTimeout(()=>el.classList.remove('is-tapped'),520);
   },{passive:true});
 });
+
+
+$('sales-card').addEventListener('click',()=>{sessionStorage.setItem('bbr_view_pin',pin);window.location.href='analytics.html';});
+$('sales-card').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();$('sales-card').click();}});
+function updateTestMode(){const enabled=localStorage.getItem('bbr_test_mode')==='1';$('test-mode').textContent='MODO PRUEBA: '+(enabled?'ACTIVADO':'DESACTIVADO');$('test-mode').classList.toggle('test-active',enabled);}
+$('test-mode').onclick=()=>{const enabled=localStorage.getItem('bbr_test_mode')==='1';localStorage.setItem('bbr_test_mode',enabled?'0':'1');updateTestMode();$('tool-status').textContent=enabled?'Los próximos pedidos de este navegador volverán a contarse como pedidos de cliente.':'Los próximos pedidos enviados desde este navegador se marcarán como PRUEBA y no sumarán al valor comercial.';};
+updateTestMode();
+$('reset-sales').onclick=()=>{
+ if(!confirm('¿Establecer ahora un nuevo punto de partida? Los pedidos y correos anteriores NO se borrarán, pero dejarán de sumar en los indicadores comerciales.'))return;
+ const callback='BBRReset_'+Date.now();
+ const script=document.createElement('script');
+ window[callback]=data=>{delete window[callback];script.remove();$('tool-status').textContent=data.ok?'✓ '+data.message:(data.error||'No se pudo restablecer.');if(data.ok)load();};
+ script.onerror=()=>{$('tool-status').textContent='No se pudo conectar con Apps Script.';delete window[callback];script.remove();};
+ script.src=API+'?action=resetStats&confirm=1&pin='+encodeURIComponent(pin)+'&callback='+callback+'&t='+Date.now();
+ document.body.appendChild(script);
+};
+document.addEventListener('click',e=>{if(e.target.closest('button')){try{const A=window.AudioContext||window.webkitAudioContext;if(!A)return;const a=new A(),o=a.createOscillator(),g=a.createGain();o.type='sine';o.frequency.value=620;g.gain.value=.025;o.connect(g);g.connect(a.destination);o.start();o.stop(a.currentTime+.045);o.onended=()=>a.close();}catch(_){}}});
 
 </script></body></html>
