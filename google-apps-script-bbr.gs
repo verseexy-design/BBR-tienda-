@@ -30,6 +30,7 @@ function configurarClaveBBRView() {
 function doGet(e) {
   const p = (e && e.parameter) || {};
   if (p.action === 'stats') return getStats_(p.pin, p.callback);
+  if (p.action === 'resetStats') return resetStats_(p.pin, p.confirm, p.callback);
   if (p.action === 'track') {
     try {
       const sheet = getActivitySheet_();
@@ -67,6 +68,8 @@ function doPost(e) {
       'PRODUCTO: ' + order.product_name,
       'CANTIDAD: ' + quantity,
       'DIRECCIÓN: ' + order.delivery_address,
+      'DISPOSITIVO: ' + (order.device_info || 'No disponible'),
+      'TIPO DE PEDIDO: ' + (order.is_test ? 'PRUEBA' : 'CLIENTE'),
       'PAGO: ' + (order.payment_method || 'Efectivo contra entrega'),
       'ESTADO: ' + (order.status || 'PEDIDO RECIBIDO'),
       '',
@@ -107,8 +110,20 @@ function parseOrderEmail_(message) {
     products: field('PRODUCTO'),
     quantity: quantity,
     total: Number(amountText) || 0,
-    status: field('ESTADO') || 'REALIZADO'
+    status: field('ESTADO') || 'REALIZADO',
+    address: field('DIRECCIÓN') || 'No registrada',
+    device: field('DISPOSITIVO') || 'No registrado',
+    isTest: /PRUEBA/i.test(field('TIPO DE PEDIDO'))
   };
+}
+
+function resetStats_(pin, confirm, callback) {
+  const savedPin = PropertiesService.getScriptProperties().getProperty('BBR_ADMIN_PIN');
+  if (!savedPin || pin !== savedPin) return output_({ok:false,error:'Clave incorrecta.'}, callback);
+  if (confirm !== '1') return output_({ok:false,error:'Falta confirmación.'}, callback);
+  const now = new Date();
+  PropertiesService.getScriptProperties().setProperty('BBR_STATS_RESET_AT', now.toISOString());
+  return output_({ok:true,resetAt:now.toISOString(),message:'Nuevo punto de partida guardado. Los correos y pedidos históricos no se han borrado.'}, callback);
 }
 
 function getStats_(pin, callback) {
@@ -123,6 +138,10 @@ function getStats_(pin, callback) {
       if (BBR_ORDER_SUBJECTS.some(label => subject.indexOf(label) !== -1)) orders.push(parseOrderEmail_(message));
     }));
     orders.sort((a,b)=>a.date-b.date);
+    const resetRaw = PropertiesService.getScriptProperties().getProperty('BBR_STATS_RESET_AT');
+    const resetAt = resetRaw ? new Date(resetRaw) : null;
+    const historicalOrders = orders;
+    orders = orders.filter(o => !o.isTest && (!resetAt || o.date > resetAt));
     const activitySheet = getActivitySheet_();
     const activity = activitySheet.getDataRange().getValues().slice(1).filter(r=>r[0]);
     const gross = orders.reduce((s,o)=>s+o.total,0);
@@ -135,8 +154,12 @@ function getStats_(pin, callback) {
     const productCounts = {};
     activity.filter(r=>r[4]).forEach(r=>{const k=String(r[4]);productCounts[k]=(productCounts[k]||0)+1;});
     const topProducts = Object.keys(productCounts).map(k=>({product:k,views:productCounts[k]})).sort((a,b)=>b.views-a.views).slice(0,8);
-    const recent = orders.slice(-50).reverse().map(o=>({id:o.id,date:Utilities.formatDate(o.date,Session.getScriptTimeZone(),'dd/MM/yyyy HH:mm'),customer:o.customer,phone:o.phone,products:o.products,quantity:o.quantity,total:o.total,status:o.status}));
-    const data = {ok:true,metrics:{grossSales:gross,orders:orders.length,clients:clients,pending:orders.length-completed,completed:completed,units:orders.reduce((s,o)=>s+o.quantity,0),averageTicket:orders.length?Math.round(gross/orders.length):0,viewsToday:todayActivity.length,visitorsToday:visitorsToday,totalViews:activity.length,uniqueVisitors:uniqueVisitors,productViews:activity.filter(r=>r[4]).length},recent:recent,topProducts:topProducts};
+    const recent = orders.slice(-50).reverse().map(o=>({id:o.id,date:Utilities.formatDate(o.date,Session.getScriptTimeZone(),'dd/MM/yyyy HH:mm'),customer:o.customer,phone:o.phone,products:o.products,quantity:o.quantity,total:o.total,status:o.status,address:o.address,device:o.device}));
+    const deviceCounts = {};
+    orders.forEach(o=>{const k=o.device||'No registrado';deviceCounts[k]=(deviceCounts[k]||0)+1;});
+    const deviceStats = Object.keys(deviceCounts).map(k=>({device:k,count:deviceCounts[k],percent:orders.length?Math.round(deviceCounts[k]/orders.length*100):0})).sort((a,b)=>b.count-a.count);
+    const conversionRate = uniqueVisitors ? Math.round(orders.length/uniqueVisitors*1000)/10 : 0;
+    const data = {ok:true,resetAt:resetRaw||null,storeBase:'Malabo · Barrio Chino',testOrders:historicalOrders.filter(o=>o.isTest).length,deviceStats:deviceStats,metrics:{grossSales:gross,orders:orders.length,clients:clients,pending:orders.length-completed,completed:completed,units:orders.reduce((s,o)=>s+o.quantity,0),averageTicket:orders.length?Math.round(gross/orders.length):0,viewsToday:todayActivity.length,visitorsToday:visitorsToday,totalViews:activity.length,uniqueVisitors:uniqueVisitors,productViews:activity.filter(r=>r[4]).length,conversionRate:conversionRate},recent:recent,topProducts:topProducts};
     return output_(data,callback);
   } catch(err) { return output_({ok:false,error:String(err.message||err)},callback); }
 }
