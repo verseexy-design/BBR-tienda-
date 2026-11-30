@@ -93,6 +93,15 @@ function getActivitySheet_() {
   return sheet;
 }
 
+function summarizeDevice_(ua) {
+  ua = String(ua || '');
+  if (!ua) return 'No registrado';
+  const device = /iPhone|iPad|iPod/i.test(ua) ? 'Apple móvil' : /Android/i.test(ua) ? 'Android' : /Windows/i.test(ua) ? 'Windows PC' : /Macintosh|Mac OS/i.test(ua) ? 'Mac' : /Linux/i.test(ua) ? 'Linux' : 'Dispositivo no identificado';
+  const os = /iPhone|iPad|iPod/i.test(ua) ? 'iOS/iPadOS' : /Android/i.test(ua) ? 'Android' : /Windows/i.test(ua) ? 'Windows' : /Mac OS|Macintosh/i.test(ua) ? 'macOS' : /Linux/i.test(ua) ? 'Linux' : 'SO desconocido';
+  const browser = /Edg\//i.test(ua) ? 'Edge' : /CriOS|Chrome\//i.test(ua) ? 'Chrome' : /FxiOS|Firefox\//i.test(ua) ? 'Firefox' : /Safari\//i.test(ua) ? 'Safari' : 'Navegador no identificado';
+  return device + ' · ' + os + ' · ' + browser;
+}
+
 function parseOrderEmail_(message) {
   const body = message.getPlainBody();
   const field = label => {
@@ -112,7 +121,7 @@ function parseOrderEmail_(message) {
     total: Number(amountText) || 0,
     status: field('ESTADO') || 'REALIZADO',
     address: field('DIRECCIÓN') || 'No registrada',
-    device: field('DISPOSITIVO') || 'No registrado',
+    device: summarizeDevice_(field('DISPOSITIVO')),
     isTest: /PRUEBA/i.test(field('TIPO DE PEDIDO'))
   };
 }
