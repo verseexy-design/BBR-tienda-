@@ -31,6 +31,7 @@ function doGet(e) {
   const p = (e && e.parameter) || {};
   if (p.action === 'stats') return getStats_(p.pin, p.callback);
   if (p.action === 'resetStats') return resetStats_(p.pin, p.confirm, p.callback);
+  if (p.action === 'completeOrder') return completeOrder_(p.pin, p.orderId, p.callback);
   if (p.action === 'track') {
     try {
       const sheet = getActivitySheet_();
@@ -119,11 +120,32 @@ function parseOrderEmail_(message) {
     products: field('PRODUCTO'),
     quantity: quantity,
     total: Number(amountText) || 0,
-    status: field('ESTADO') || 'REALIZADO',
+    status: message.getThread().getLabels().some(label => label.getName() === 'BBR_PEDIDO_COMPLETADO') ? 'COMPLETADO' : (field('ESTADO') || 'PENDIENTE'),
     address: field('DIRECCIÓN') || 'No registrada',
     device: summarizeDevice_(field('DISPOSITIVO')),
     isTest: /PRUEBA/i.test(field('TIPO DE PEDIDO'))
   };
+}
+
+function completeOrder_(pin, orderId, callback) {
+  const savedPin = PropertiesService.getScriptProperties().getProperty('BBR_ADMIN_PIN');
+  if (!savedPin || pin !== savedPin) return output_({ok:false,error:'Clave incorrecta.'}, callback);
+  if (!orderId) return output_({ok:false,error:'Falta el código del pedido.'}, callback);
+  try {
+    const query = 'to:'+BBR_EMAIL+' {subject:"Pedido realizado" subject:"Nuevo pedido recibido"}';
+    const threads = GmailApp.search(query, 0, 500);
+    let target = null;
+    threads.some(thread => thread.getMessages().some(message => {
+      const parsed = parseOrderEmail_(message);
+      if (parsed.id === orderId || message.getId() === orderId) { target = thread; return true; }
+      return false;
+    }));
+    if (!target) return output_({ok:false,error:'No se encontró ese pedido en Gmail.'}, callback);
+    let label = GmailApp.getUserLabelByName('BBR_PEDIDO_COMPLETADO');
+    if (!label) label = GmailApp.createLabel('BBR_PEDIDO_COMPLETADO');
+    label.addToThread(target);
+    return output_({ok:true,orderId:orderId,status:'COMPLETADO',message:'Pedido marcado como completado.'}, callback);
+  } catch(err) { return output_({ok:false,error:String(err.message||err)},callback); }
 }
 
 function resetStats_(pin, confirm, callback) {
@@ -168,7 +190,13 @@ function getStats_(pin, callback) {
     orders.forEach(o=>{const k=o.device||'No registrado';deviceCounts[k]=(deviceCounts[k]||0)+1;});
     const deviceStats = Object.keys(deviceCounts).map(k=>({device:k,count:deviceCounts[k],percent:orders.length?Math.round(deviceCounts[k]/orders.length*100):0})).sort((a,b)=>b.count-a.count);
     const conversionRate = uniqueVisitors ? Math.round(orders.length/uniqueVisitors*1000)/10 : 0;
-    const data = {ok:true,resetAt:resetRaw||null,storeBase:'Malabo · Barrio Chino',testOrders:historicalOrders.filter(o=>o.isTest).length,deviceStats:deviceStats,metrics:{grossSales:gross,orders:orders.length,clients:clients,pending:orders.length-completed,completed:completed,units:orders.reduce((s,o)=>s+o.quantity,0),averageTicket:orders.length?Math.round(gross/orders.length):0,viewsToday:todayActivity.length,visitorsToday:visitorsToday,totalViews:activity.length,uniqueVisitors:uniqueVisitors,productViews:activity.filter(r=>r[4]).length,conversionRate:conversionRate},recent:recent,topProducts:topProducts};
+    const salesByDay = {};
+    orders.forEach(o => {
+      const day = Utilities.formatDate(o.date, Session.getScriptTimeZone(), 'dd/MM');
+      salesByDay[day] = (salesByDay[day] || 0) + o.total;
+    });
+    const salesChart = Object.keys(salesByDay).slice(-14).map(day => ({day:day,total:salesByDay[day]}));
+    const data = {ok:true,salesChart:salesChart,resetAt:resetRaw||null,storeBase:'Malabo · Barrio Chino',testOrders:historicalOrders.filter(o=>o.isTest).length,deviceStats:deviceStats,metrics:{grossSales:gross,orders:orders.length,clients:clients,pending:orders.length-completed,completed:completed,units:orders.reduce((s,o)=>s+o.quantity,0),averageTicket:orders.length?Math.round(gross/orders.length):0,viewsToday:todayActivity.length,visitorsToday:visitorsToday,totalViews:activity.length,uniqueVisitors:uniqueVisitors,productViews:activity.filter(r=>r[4]).length,conversionRate:conversionRate},recent:recent,topProducts:topProducts};
     return output_(data,callback);
   } catch(err) { return output_({ok:false,error:String(err.message||err)},callback); }
 }
