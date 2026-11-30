@@ -189,12 +189,12 @@ function qtyBox(el,get,set,min=1) {
   const render=()=>{el.innerHTML=`<button type="button" aria-label="Disminuir cantidad">−</button><span>${get()}</span><button type="button" aria-label="Aumentar cantidad">+</button>`;};
   render();el.onclick=e=>{const button=e.target.closest('button');if(!button)return;const next=get()+(button.textContent.trim()==='+'?1:-1);set(Math.max(min,Math.min(99,next)));render();};
 }
-function homePage(){ $('#feat').innerHTML=PRODUCTS.map(card).join('');bindProductTiles($('#feat')); }
+function homePage(){ const mount=$('#feat'); if(!mount)return; mount.innerHTML=PRODUCTS.map(card).join('')||'<p class="bbr-empty-products">Estamos preparando nuevos productos para BBR.</p>'; bindProductTiles(mount); }
 
 // Animación táctil para móviles: respuesta inmediata al tocar cada producto.
 document.addEventListener('pointerdown',e=>{const card=e.target.closest('.product-card');if(card)card.classList.add('is-tapped');const cartItem=e.target.closest('.bbr-cart-pill');if(cartItem)cartItem.classList.add('is-touched');});
 ['pointerup','pointercancel','pointerleave'].forEach(type=>document.addEventListener(type,e=>{const card=e.target.closest&&e.target.closest('.product-card');if(card)card.classList.remove('is-tapped');const cartItem=e.target.closest&&e.target.closest('.bbr-cart-pill');if(cartItem)cartItem.classList.remove('is-touched');}));
-function catalogPage(){ $('#list').innerHTML=PRODUCTS.map(card).join('')||'<p>Próximamente añadiremos productos.</p>';bindProductTiles($('#list')); }
+function catalogPage(){ const mount=$('#list'); if(!mount)return; mount.innerHTML=PRODUCTS.map(card).join('')||'<p>Próximamente añadiremos productos.</p>';bindProductTiles(mount); }
 function productPage() {
   const p=prod(new URLSearchParams(location.search).get('id')),mount=$('#pd');
   if(!p){mount.innerHTML='<p>Producto no encontrado. <a class="btn s" href="catalogo.html">Volver al catálogo</a></p>';return;}
