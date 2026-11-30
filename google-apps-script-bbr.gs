@@ -152,7 +152,7 @@ function getStats_(pin, callback) {
     const historicalOrders = orders;
     orders = orders.filter(o => !o.isTest && (!resetAt || o.date > resetAt));
     const activitySheet = getActivitySheet_();
-    const activity = activitySheet.getDataRange().getValues().slice(1).filter(r=>r[0]);
+    const activity = activitySheet.getDataRange().getValues().slice(1).filter(r=>r[0] && (!resetAt || new Date(r[0]) > resetAt));
     const gross = orders.reduce((s,o)=>s+o.total,0);
     const completed = orders.filter(o=>String(o.status).toUpperCase()==='COMPLETADO').length;
     const clients = new Set(orders.map(o=>String(o.customer).trim().toLowerCase()).filter(Boolean)).size;
