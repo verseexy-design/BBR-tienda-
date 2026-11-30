@@ -112,11 +112,65 @@ function foot() {
     <div class="footer-founder"><span>Fundador</span><strong>Gabriel Bueriberi</strong></div>
   </div>`;
 }
+function productImages(p) {
+  if(p.images&&p.images.length)return p.images;
+  if(p.id==='clip-antirronquidos-silicona')return [
+    'https://s.alicdn.com/@sc04/kf/H7b323db107114fd6bbdbc010ecbdb13aq.png',
+    'https://s.alicdn.com/@sc04/kf/Hae6ee1bca6884f4b967d50341a13c9a6R.png',
+    'https://s.alicdn.com/@sc04/kf/H7970336026b24ab59f852d0f14fe5377i.png',
+    'https://s.alicdn.com/@sc04/kf/H0ff63c661819404daead0e68017d2a44H.png',
+    'https://s.alicdn.com/@sc04/kf/H413f98171da14a75bc6b3c81cb51061de.jpg',
+    'https://s.alicdn.com/@sc04/kf/H9e4b647909f8466abeb9c14fc1a47609t.jpg'
+  ];
+  return [p.img];
+}
 function card(p) {
-  const accent = p.id==='clip-antirronquidos-silicona' ? '#D84A43' : '#D4AF37';
-  const offer = p.oferta ? '<span class="offer-badge">OFERTA</span>' : '';
-  const prices = p.precioAnterior ? '<span class="price-line"><del>'+fmt(p.precioAnterior)+'</del><strong class="price">'+fmt(p.precio)+'</strong></span>' : '<span class="price">'+fmt(p.precio)+'</span>';
-  return `<article class="card product-card" data-product="${p.id}" style="--product-accent:${accent}"><a class="card-image-link" href="producto.html?id=${encodeURIComponent(p.id)}" aria-label="Ver ${p.nombre}">${offer}<img src="${p.img}" alt="${p.nombre}" loading="lazy"></a><div><b>${p.nombre}</b>${prices}<span class="${p.stock?'ok':'no'}">${p.stock?'Disponible':'AGOTADO'}</span><div class="card-actions"><a class="btn s" href="producto.html?id=${encodeURIComponent(p.id)}">Ver producto</a><button class="share-btn" type="button" data-share="${p.id}" aria-label="Compartir ${p.nombre}" title="Compartir producto">↗ Compartir</button></div></div></article>`;
+  const accent=p.id==='clip-antirronquidos-silicona'?'#D84A43':'#D4AF37';
+  const offer=p.oferta?'<span class="offer-badge">OFERTA</span>':'';
+  const prices=p.precioAnterior?'<span class="price-line"><del>'+fmt(p.precioAnterior)+'</del><strong class="price">'+fmt(p.precio)+'</strong></span>':'<span class="price">'+fmt(p.precio)+'</span>';
+  const images=productImages(p);
+  return `<article class="card product-card bbr-product-tile" data-product="${p.id}" tabindex="0" role="link" aria-label="Abrir ${p.nombre}" style="--product-accent:${accent}">
+    <div class="bbr-card-gallery" data-card-gallery>
+      ${offer}<img class="bbr-card-image" src="${images[0]}" alt="${p.nombre}" loading="lazy">
+      ${!p.stock?'<span class="bbr-stock-ribbon">AGOTADO</span>':''}
+      ${images.length>1?`<button class="bbr-card-arrow prev" type="button" data-card-prev aria-label="Imagen anterior">‹</button><button class="bbr-card-arrow next" type="button" data-card-next aria-label="Imagen siguiente">›</button><span class="bbr-card-counter">01 / ${String(images.length).padStart(2,'0')}</span><div class="bbr-card-dots">${images.map((_,i)=>'<i class="'+(i===0?'active':'')+'"></i>').join('')}</div>`:''}
+    </div>
+    <div class="bbr-product-copy"><div class="bbr-product-name"><b>${p.nombre}</b><span class="bbr-product-open">VER DETALLES ↗</span></div>${prices}<span class="bbr-stock-label ${p.stock?'ok':'no'}">${p.stock?'● DISPONIBLE':'● AGOTADO POR EL MOMENTO'}</span><div class="card-actions"><button class="share-btn" type="button" data-share="${p.id}" aria-label="Compartir ${p.nombre}" title="Compartir producto">↗ Compartir</button></div></div>
+  </article>`;
+}
+function bindProductTiles(root=document) {
+  root.querySelectorAll('.product-card:not([data-tile-bound])').forEach(card=>{
+    card.dataset.tileBound='1';
+    const open=()=>{location.href='producto.html?id='+encodeURIComponent(card.dataset.product);};
+    card.addEventListener('click',e=>{
+      if(e.target.closest('[data-share]'))return;
+      const nav=e.target.closest('[data-card-prev],[data-card-next]');
+      if(nav){
+        e.preventDefault();e.stopPropagation();
+        const p=prod(card.dataset.product),images=productImages(p),img=card.querySelector('.bbr-card-image');
+        let index=Number(card.dataset.imageIndex||0);
+        index=(index+(nav.hasAttribute('data-card-next')?1:-1)+images.length)%images.length;
+        card.dataset.imageIndex=String(index);img.src=images[index];
+        const counter=card.querySelector('.bbr-card-counter');
+        if(counter)counter.textContent=String(index+1).padStart(2,'0')+' / '+String(images.length).padStart(2,'0');
+        card.querySelectorAll('.bbr-card-dots i').forEach((dot,i)=>dot.classList.toggle('active',i===index));
+        return;
+      }
+      open();
+    });
+    card.addEventListener('keydown',e=>{if(e.target!==card)return;if(e.key==='Enter'||e.key===' '){e.preventDefault();open();}});
+    const gallery=card.querySelector('[data-card-gallery]');let startX=0;
+    gallery?.addEventListener('touchstart',e=>{startX=e.touches[0].clientX;},{passive:true});
+    gallery?.addEventListener('touchend',e=>{
+      const delta=e.changedTouches[0].clientX-startX;
+      if(Math.abs(delta)<35)return;
+      const p=prod(card.dataset.product),images=productImages(p);if(images.length<2)return;
+      let index=Number(card.dataset.imageIndex||0);index=(index+(delta<0?1:-1)+images.length)%images.length;
+      card.dataset.imageIndex=String(index);gallery.querySelector('.bbr-card-image').src=images[index];
+      const counter=gallery.querySelector('.bbr-card-counter');if(counter)counter.textContent=String(index+1).padStart(2,'0')+' / '+String(images.length).padStart(2,'0');
+      gallery.querySelectorAll('.bbr-card-dots i').forEach((dot,i)=>dot.classList.toggle('active',i===index));
+    },{passive:true});
+  });
 }
 async function shareProduct(id,button) {
   const p=prod(id); if(!p)return;
@@ -135,12 +189,12 @@ function qtyBox(el,get,set,min=1) {
   const render=()=>{el.innerHTML=`<button type="button" aria-label="Disminuir cantidad">−</button><span>${get()}</span><button type="button" aria-label="Aumentar cantidad">+</button>`;};
   render();el.onclick=e=>{const button=e.target.closest('button');if(!button)return;const next=get()+(button.textContent.trim()==='+'?1:-1);set(Math.max(min,Math.min(99,next)));render();};
 }
-function homePage(){ $('#feat').innerHTML=PRODUCTS.filter(p=>p.destacado).map(card).join(''); }
+function homePage(){ $('#feat').innerHTML=PRODUCTS.map(card).join('');bindProductTiles($('#feat')); }
 
 // Animación táctil para móviles: respuesta inmediata al tocar cada producto.
 document.addEventListener('pointerdown',e=>{const card=e.target.closest('.product-card');if(card)card.classList.add('is-tapped');const cartItem=e.target.closest('.bbr-cart-pill');if(cartItem)cartItem.classList.add('is-touched');});
 ['pointerup','pointercancel','pointerleave'].forEach(type=>document.addEventListener(type,e=>{const card=e.target.closest&&e.target.closest('.product-card');if(card)card.classList.remove('is-tapped');const cartItem=e.target.closest&&e.target.closest('.bbr-cart-pill');if(cartItem)cartItem.classList.remove('is-touched');}));
-function catalogPage(){ $('#list').innerHTML=PRODUCTS.map(card).join('')||'<p>Próximamente añadiremos productos.</p>'; }
+function catalogPage(){ $('#list').innerHTML=PRODUCTS.map(card).join('')||'<p>Próximamente añadiremos productos.</p>';bindProductTiles($('#list')); }
 function productPage() {
   const p=prod(new URLSearchParams(location.search).get('id')),mount=$('#pd');
   if(!p){mount.innerHTML='<p>Producto no encontrado. <a class="btn s" href="catalogo.html">Volver al catálogo</a></p>';return;}
