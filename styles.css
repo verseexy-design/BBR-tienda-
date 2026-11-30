@@ -645,3 +645,65 @@ body[data-page="prod"] .product-layout>.frame img{width:100%;max-height:560px;ob
  .bbr-product-open{font-size:7px}
 }
 @media(prefers-reduced-motion:reduce){.bbr-product-tile,.bbr-card-image,.bbr-card-arrow,.bbr-card-dots i{transition:none!important}}
+
+
+/* BBR · Liquid Glass refresh (iOS-inspired, accessible and responsive) */
+:root{--bbr-glass-line:rgba(255,255,255,.25);--bbr-glass-fill:rgba(255,255,255,.105)}
+html{scroll-behavior:smooth}
+body{background:radial-gradient(ellipse at 8% 0%,rgba(64,155,166,.17),transparent 34%),radial-gradient(ellipse at 94% 22%,rgba(212,175,55,.12),transparent 30%),#080d12}
+header{background:rgba(10,17,23,.64)!important;border-bottom:1px solid rgba(255,255,255,.17)!important;backdrop-filter:blur(24px) saturate(180%)!important;-webkit-backdrop-filter:blur(24px) saturate(180%)!important;box-shadow:0 8px 30px rgba(0,0,0,.12)}
+header .header-inner{min-height:66px}
+header nav a,.cart,.header-profile,.menu-toggle,.search-toggle{transition:all .28s cubic-bezier(.2,.8,.2,1)}
+.cart,.menu-toggle,.search-toggle,.header-profile{border:1px solid rgba(255,255,255,.22)!important;background:linear-gradient(145deg,rgba(255,255,255,.16),rgba(255,255,255,.045))!important;box-shadow:inset 0 1px rgba(255,255,255,.18),0 8px 22px rgba(0,0,0,.12);backdrop-filter:blur(18px) saturate(170%);-webkit-backdrop-filter:blur(18px) saturate(170%)}
+.cart{color:#f4d987!important}
+.hero{background:radial-gradient(ellipse at 82% 30%,rgba(40,169,184,.14),transparent 35%)}
+.hero .frame,.bbr-offer-image{border:1px solid rgba(255,255,255,.27)!important;background:linear-gradient(145deg,rgba(255,255,255,.18),rgba(255,255,255,.035))!important;backdrop-filter:blur(22px) saturate(160%);-webkit-backdrop-filter:blur(22px) saturate(160%);box-shadow:0 24px 70px rgba(0,0,0,.25),inset 0 1px rgba(255,255,255,.32)!important}
+.bbr-hero-offer{position:relative;background:radial-gradient(ellipse at 14% 18%,rgba(40,199,209,.25),transparent 38%),radial-gradient(ellipse at 88% 82%,rgba(212,175,55,.19),transparent 38%),linear-gradient(125deg,#061522,#0a2940 55%,#091522)!important}
+.bbr-hero-offer:after{content:"";position:absolute;inset:0;pointer-events:none;opacity:.22;background:linear-gradient(115deg,transparent 18%,rgba(255,255,255,.12) 38%,transparent 52%);transform:translateX(-100%);animation:bbrGlassSweep 11s ease-in-out infinite}
+.bbr-offer-copy,.bbr-offer-image{position:relative;z-index:1}
+.bbr-buy-now{border-radius:18px!important;box-shadow:0 10px 28px rgba(255,70,24,.24),inset 0 1px rgba(255,255,255,.55)!important}
+.featured-section{background:radial-gradient(ellipse at 8% 8%,rgba(255,255,255,.94),transparent 35%),radial-gradient(ellipse at 95% 85%,rgba(79,151,141,.17),transparent 38%),linear-gradient(135deg,#e8f0eb,#dce8e3 48%,#f1eee5)!important}
+.featured-section .w{position:relative;z-index:1}
+.featured-section .grid{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:clamp(12px,2vw,22px)!important}
+.featured-section .bbr-product-tile{position:relative;isolation:isolate;border:1px solid rgba(255,255,255,.78)!important;border-radius:24px!important;background:linear-gradient(145deg,rgba(255,255,255,.79),rgba(255,255,255,.43))!important;box-shadow:0 14px 36px rgba(29,58,52,.10),inset 0 1px rgba(255,255,255,.95)!important;backdrop-filter:blur(22px) saturate(155%);-webkit-backdrop-filter:blur(22px) saturate(155%);transition:transform .45s cubic-bezier(.2,.8,.2,1),box-shadow .45s,border-color .35s!important;animation:bbrGlassCardIn .75s cubic-bezier(.2,.8,.2,1) both}
+.featured-section .bbr-product-tile:before{content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;pointer-events:none;background:linear-gradient(130deg,rgba(255,255,255,.45),transparent 36%,rgba(255,255,255,.10) 70%,transparent);opacity:.85}
+.featured-section .bbr-product-tile:hover,.featured-section .bbr-product-tile:focus-visible{transform:translateY(-7px) scale(1.012)!important;border-color:rgba(194,157,65,.72)!important;box-shadow:0 24px 54px rgba(29,58,52,.17),inset 0 1px rgba(255,255,255,.98)!important}
+.featured-section .bbr-product-tile:nth-child(2){animation-delay:.08s}
+.featured-section .bbr-product-tile:nth-child(3){animation-delay:.16s}
+.featured-section .bbr-product-tile:nth-child(4){animation-delay:.24s}
+.featured-section .bbr-card-gallery{height:clamp(165px,25vw,260px);background:radial-gradient(circle at 50% 25%,rgba(255,255,255,.98),rgba(231,238,232,.66) 72%)!important;border-bottom:1px solid rgba(255,255,255,.8)!important}
+.featured-section .bbr-card-image{padding:clamp(12px,2vw,22px)!important}
+.featured-section .bbr-product-copy{display:grid!important;gap:9px!important;padding:clamp(12px,1.8vw,19px)!important;color:#202720!important}
+.featured-section .bbr-product-name{display:flex!important;flex-direction:column!important;gap:6px!important}
+.featured-section .bbr-product-name>b{font-size:clamp(10px,1.15vw,13px)!important;line-height:1.45}
+.featured-section .bbr-product-open{font-size:7px}
+.featured-section .bbr-product-copy .price,.featured-section .bbr-product-copy .price-line .price{font-size:clamp(14px,1.7vw,19px)!important;color:#8c6a19!important}
+.featured-section .bbr-product-copy .card-actions{display:flex!important;flex-direction:row!important;justify-content:flex-end!important;padding:0!important}
+.featured-section .bbr-product-copy .share-btn{border-radius:999px!important;background:rgba(255,255,255,.65)!important;border-color:rgba(174,146,77,.35)!important;backdrop-filter:blur(12px)}
+.featured-section .bbr-card-arrow{background:rgba(255,255,255,.66)!important;border-color:rgba(255,255,255,.85)!important;backdrop-filter:blur(18px) saturate(180%)!important;-webkit-backdrop-filter:blur(18px) saturate(180%)!important;box-shadow:0 8px 24px rgba(20,35,29,.14),inset 0 1px rgba(255,255,255,.9)}
+.featured-section .bbr-card-counter{background:rgba(20,34,29,.58)!important;border:1px solid rgba(255,255,255,.24);backdrop-filter:blur(18px)!important}
+.product-highlights .highlight-tile,.delivery-points>p,.adv>p,.bbr-direct-card,.mobile-menu,.bbr-search-panel{border:1px solid rgba(255,255,255,.24)!important;background:linear-gradient(145deg,rgba(255,255,255,.14),rgba(255,255,255,.055))!important;box-shadow:0 14px 38px rgba(0,0,0,.13),inset 0 1px rgba(255,255,255,.18)!important;backdrop-filter:blur(22px) saturate(160%);-webkit-backdrop-filter:blur(22px) saturate(160%)}
+.product-highlights .highlight-tile{border-radius:20px!important;transition:transform .35s,background .35s}
+.product-highlights .highlight-tile:hover{transform:translateY(-4px)}
+.delivery-section{background:linear-gradient(135deg,rgba(255,255,255,.045),rgba(255,255,255,.012))}
+.delivery-points>p,.adv>p{border-radius:18px!important;padding:17px!important}
+footer{background:rgba(255,255,255,.025);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}
+.bbr-direct-card{background:linear-gradient(145deg,rgba(255,255,255,.94),rgba(239,245,241,.88))!important;border-radius:26px!important}
+.bbr-product-tile.is-tapped{transform:scale(.985)!important}
+.products-reveal{opacity:1!important;transform:none!important;transition:none!important}
+.products-reveal.is-visible .bbr-product-tile{animation:bbrGlassCardIn .75s cubic-bezier(.2,.8,.2,1) both}
+@keyframes bbrGlassSweep{0%,58%{transform:translateX(-110%);opacity:0}68%{opacity:.24}100%{transform:translateX(110%);opacity:0}}
+@keyframes bbrGlassCardIn{from{opacity:0;transform:translateY(20px) scale(.985);filter:blur(5px)}to{opacity:1;transform:translateY(0) scale(1);filter:blur(0)}}
+@media(max-width:520px){
+ .featured-section .grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important}
+ .featured-section .bbr-product-tile{border-radius:19px!important}
+ .featured-section .bbr-card-gallery{height:170px}
+ .featured-section .bbr-product-copy{gap:7px!important;padding:12px 10px!important}
+ .featured-section .bbr-product-copy .share-btn{font-size:8px!important;padding:7px 9px!important}
+ .featured-section .bbr-stock-label{font-size:7px!important;letter-spacing:.04em}
+ header{backdrop-filter:blur(24px) saturate(180%)!important}
+}
+@media(prefers-reduced-motion:reduce){
+ .bbr-hero-offer:after{animation:none!important}
+ .featured-section .bbr-product-tile,.product-highlights .highlight-tile{animation:none!important;transition:none!important}
+}
