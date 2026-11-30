@@ -83,7 +83,9 @@
       total_xaf: amount,
       delivery_address: address,
       payment_method: 'EFECTIVO_CONTRA_ENTREGA',
-      status: 'REALIZADO'
+      status: 'REALIZADO',
+      is_test: localStorage.getItem('bbr_test_mode') === '1',
+      device_info: navigator.userAgent
     };
 
     submit.disabled = true;
