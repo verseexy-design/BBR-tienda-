@@ -46,7 +46,9 @@ document.addEventListener('DOMContentLoaded', () => {
       total_xaf: amount,
       delivery_address: `${data.dir.trim()}. ${data.obs || ''}`,
       payment_method: 'EFECTIVO_CONTRA_ENTREGA',
-      status: 'REALIZADO'
+      status: 'REALIZADO',
+      is_test: localStorage.getItem('bbr_test_mode') === '1',
+      device_info: navigator.userAgent
     };
 
     button.disabled = true;
