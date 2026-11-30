@@ -607,3 +607,41 @@ body[data-page="prod"] .product-layout>.frame img{width:100%;max-height:560px;ob
 .bbr-success-close{display:block;width:100%;margin-top:18px;padding:13px;border:0;border-radius:8px;background:#092b4a;color:#fff;font:800 11px Montserrat,sans-serif}
 @media(max-width:760px){.bbr-offer-wrap{grid-template-columns:1fr;gap:21px}.bbr-offer-copy{order:2}.bbr-offer-image{order:1}.bbr-offer-image img{max-height:none}.bbr-offer-copy h2{font-size:32px}.bbr-offer-copy>p{font-size:12px}.bbr-buy-now{width:100%}}
 @media(prefers-reduced-motion:reduce){.bbr-buy-now,.bbr-direct-card{animation:none!important;transition:none!important}}
+
+
+/* BBR PRODUCT TILES — interactive product preview */
+.bbr-product-tile{padding:0!important;overflow:hidden;border:1px solid #e5dfd1!important;border-radius:19px!important;background:linear-gradient(155deg,#fffefa,#f6f3e9)!important;color:#191b18!important;box-shadow:0 12px 32px rgba(20,28,20,.075)!important;cursor:pointer;transition:transform .28s cubic-bezier(.2,.8,.2,1),box-shadow .28s,border-color .28s!important}
+.bbr-product-tile:hover,.bbr-product-tile:focus-visible{transform:translateY(-6px)!important;border-color:#c9a84f!important;box-shadow:0 22px 48px rgba(28,33,23,.13),0 0 0 3px rgba(212,175,55,.1)!important;outline:none}
+.bbr-card-gallery{height:clamp(190px,24vw,270px);position:relative;display:grid;place-items:center;overflow:hidden;background:radial-gradient(circle at 50% 35%,#fff 0,#f8f7f1 55%,#ece9df 100%);border-bottom:1px solid #ebe5d7;isolation:isolate}
+.bbr-card-gallery:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(255,255,255,.18),transparent 35%,rgba(28,34,27,.035));pointer-events:none}
+.bbr-card-image{width:100%;height:100%;object-fit:contain;padding:17px 24px;transition:transform .45s cubic-bezier(.2,.8,.2,1),opacity .2s}
+.bbr-product-tile:hover .bbr-card-image{transform:scale(1.045)}
+.bbr-card-arrow{position:absolute;z-index:4;top:50%;transform:translateY(-50%);width:36px;height:36px;padding:0;border:1px solid rgba(184,151,67,.48);border-radius:50%;background:rgba(255,255,255,.88);color:#27291f;font:500 25px/1 Montserrat,sans-serif;box-shadow:0 5px 16px rgba(0,0,0,.1);backdrop-filter:blur(8px);cursor:pointer;transition:background .2s,color .2s,transform .2s}
+.bbr-card-arrow:hover{background:#17251e;color:#f5d77e;transform:translateY(-50%) scale(1.08)}
+.bbr-card-arrow.prev{left:10px}.bbr-card-arrow.next{right:10px}
+.bbr-card-counter{position:absolute;z-index:3;right:12px;bottom:11px;padding:6px 9px;border-radius:30px;background:rgba(18,27,23,.76);color:#f8edc9;font:800 8px Montserrat,sans-serif;letter-spacing:.1em;backdrop-filter:blur(8px)}
+.bbr-card-dots{position:absolute;z-index:3;left:50%;bottom:15px;display:flex;gap:5px;transform:translateX(-50%);pointer-events:none}
+.bbr-card-dots i{width:5px;height:5px;border-radius:50%;background:rgba(45,48,38,.25);transition:width .2s,background .2s}
+.bbr-card-dots i.active{width:15px;border-radius:8px;background:#b48b26}
+.bbr-stock-ribbon{position:absolute;z-index:3;left:12px;top:13px;padding:7px 10px;border-radius:6px;background:linear-gradient(110deg,#252a28,#454b45);color:#fff;font:900 8px Montserrat,sans-serif;letter-spacing:.14em;box-shadow:0 5px 15px rgba(0,0,0,.14)}
+.bbr-product-copy{display:grid;gap:10px;padding:17px 17px 16px}
+.bbr-product-name{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}
+.bbr-product-name>b{font:800 13px/1.45 Montserrat,sans-serif;color:#20241f}
+.bbr-product-open{flex:0 0 auto;color:#96741d;font:900 7px Montserrat,sans-serif;letter-spacing:.08em;padding-top:3px}
+.bbr-product-copy .price,.bbr-product-copy .price-line .price{font:900 18px Montserrat,sans-serif;color:#8e6d1b}
+.bbr-product-copy .price-line del{font-size:10px}
+.bbr-stock-label{font:800 8px Montserrat,sans-serif;letter-spacing:.1em}
+.bbr-stock-label.ok{color:#277b50}.bbr-stock-label.no{color:#bd4545}
+.bbr-product-copy .card-actions{margin-top:0;display:flex;justify-content:flex-end}
+.bbr-product-copy .share-btn{padding:8px 11px;border:1px solid #e4d8b7;border-radius:8px;background:#fffdf7;color:#756020;font:800 9px Montserrat,sans-serif;cursor:pointer}
+.bbr-product-copy .share-btn:hover{background:#1b2921;color:#f4df9b;border-color:#b99943}
+@media(max-width:700px){
+ .bbr-card-gallery{height:205px}
+ .bbr-card-image{padding:15px 20px}
+ .bbr-card-arrow{width:33px;height:33px}
+ .bbr-product-copy{padding:14px 13px}
+ .bbr-product-name{display:grid;gap:5px}
+ .bbr-product-name>b{font-size:12px}
+ .bbr-product-open{font-size:7px}
+}
+@media(prefers-reduced-motion:reduce){.bbr-product-tile,.bbr-card-image,.bbr-card-arrow,.bbr-card-dots i{transition:none!important}}
