@@ -142,7 +142,7 @@ function card(p) {
       ${!p.stock?'<span class="bbr-stock-ribbon">AGOTADO</span>':''}
       ${images.length>1?`<button class="bbr-card-arrow prev" type="button" data-card-prev aria-label="Imagen anterior">‹</button><button class="bbr-card-arrow next" type="button" data-card-next aria-label="Imagen siguiente">›</button><span class="bbr-card-counter">01 / ${String(images.length).padStart(2,'0')}</span><div class="bbr-card-dots">${images.map((_,i)=>'<i class="'+(i===0?'active':'')+'"></i>').join('')}</div>`:''}
     </div>
-    <div class="bbr-product-copy"><div class="bbr-product-name"><b>${p.nombre}</b><span class="bbr-product-open">VER DETALLES ↗</span></div>${prices}<span class="bbr-stock-label ${p.stock?'ok':'no'}">${p.stock?'● DISPONIBLE':'● AGOTADO POR EL MOMENTO'}</span><div class="card-actions"><button class="share-btn" type="button" data-share="${p.id}" aria-label="Compartir ${p.nombre}" title="Compartir producto">↗ Compartir</button></div></div>
+    <div class="bbr-product-copy"><div class="bbr-product-name"><b>${p.nombre}</b><span class="bbr-product-open">VER DETALLES ↗</span></div>${prices}<span class="bbr-stock-label ${p.stock?'ok':'no'}">${p.stock?'● DISPONIBLE':'● AGOTADO POR EL MOMENTO'}</span><div class="card-actions">${p.stock?'<button class="bbr-card-buy" type="button" data-buy-now="${p.id}">COMPRAR AHORA <span aria-hidden="true">→</span></button>':''}<button class="share-btn" type="button" data-share="${p.id}" aria-label="Compartir ${p.nombre}" title="Compartir producto">↗ Compartir</button></div></div>
   </article>`;
 }
 function bindProductTiles(root=document) {
@@ -151,6 +151,8 @@ function bindProductTiles(root=document) {
     const open=()=>{location.href='producto.html?id='+encodeURIComponent(card.dataset.product);};
     card.addEventListener('click',e=>{
       if(e.target.closest('[data-share]'))return;
+      const buy=e.target.closest('[data-buy-now]');
+      if(buy){e.preventDefault();e.stopPropagation();const item=prod(buy.dataset.buyNow);if(item&&item.stock){add(item.id,1);location.href='pedido.html';}return;}
       const nav=e.target.closest('[data-card-prev],[data-card-next]');
       if(nav){
         e.preventDefault();e.stopPropagation();
