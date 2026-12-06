@@ -847,3 +847,10 @@ header nav a:hover,header nav a.on{color:#17212a!important;background:linear-gra
   background:linear-gradient(145deg,#fff0b5,#d4af37)!important;
   color:#171717!important;
 }
+
+/* BBR · Botón de compra original en las tarjetas del catálogo */
+.card-actions .bbr-product-buy{
+  display:flex;align-items:center;justify-content:center;gap:8px;
+  width:100%;min-height:44px;padding:11px 15px;
+  border-radius:13px;font-weight:800;letter-spacing:.025em;
+}
