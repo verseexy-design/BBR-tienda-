@@ -817,3 +817,19 @@ header nav a:hover,header nav a.on{color:#17212a!important;background:linear-gra
 
 /* BBR · Insignia NUEVO para lanzamientos */
 .bbr-new-badge{position:absolute;z-index:4;left:12px;top:13px;padding:7px 11px;border-radius:999px;background:linear-gradient(135deg,rgba(126,225,239,.95),rgba(57,133,170,.88));color:#071b27;border:1px solid rgba(255,255,255,.8);font:800 8px "DM Sans",sans-serif;letter-spacing:.13em;box-shadow:inset 0 1px rgba(255,255,255,.8),0 6px 20px rgba(0,0,0,.2);backdrop-filter:blur(16px) saturate(180%)}
+
+/* BBR · Compra rápida roja */
+.bbr-card-buy{display:flex;align-items:center;justify-content:center;gap:9px;width:100%;min-height:45px;padding:12px 16px;border:1px solid rgba(255,255,255,.28);border-radius:13px;background:linear-gradient(135deg,#ff514b,#c91f2b);color:#fff;font:800 11px "DM Sans",sans-serif;letter-spacing:.09em;box-shadow:0 7px 20px rgba(210,35,45,.28),inset 0 1px rgba(255,255,255,.25);cursor:pointer;transition:filter .2s,transform .2s}
+.bbr-card-buy:active{transform:translateY(1px);filter:brightness(.92)}
+.card-actions{display:flex;flex-direction:column;align-items:stretch;gap:9px}
+.card-actions .share-btn{align-self:flex-start}
+.bbr-ssd-feature{position:relative;overflow:hidden;margin:18px auto 28px;padding:clamp(18px,3vw,30px);border:1px solid rgba(212,175,55,.28);border-radius:22px;background:linear-gradient(120deg,#151515,#29251b 65%,#101010);color:#fff;box-shadow:0 14px 38px rgba(0,0,0,.18)}
+.bbr-ssd-feature-inner{display:flex;align-items:center;justify-content:space-between;gap:22px}
+.bbr-ssd-feature-copy{max-width:620px}
+.bbr-ssd-feature-kicker{color:#e5c45c;font:800 9px "DM Sans",sans-serif;letter-spacing:.16em}
+.bbr-ssd-feature h2{margin:8px 0;font:700 clamp(20px,3vw,30px) "Sora",sans-serif;color:#fff}
+.bbr-ssd-feature p{margin:0 0 12px;color:rgba(255,255,255,.75);font-size:13px;line-height:1.55}
+.bbr-ssd-feature-price{display:block;margin:10px 0 15px;color:#f3d56e;font:800 23px "Sora",sans-serif}
+.bbr-ssd-feature .bbr-card-buy{max-width:260px}
+.bbr-ssd-feature-art{width:min(34%,260px);max-height:180px;object-fit:contain;filter:drop-shadow(0 12px 20px rgba(0,0,0,.35))}
+@media(max-width:600px){.bbr-ssd-feature-inner{align-items:flex-start;flex-direction:column}.bbr-ssd-feature-art{width:100%;height:130px;object-position:left center}.bbr-ssd-feature .bbr-card-buy{max-width:none}}
