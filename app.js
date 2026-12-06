@@ -19,6 +19,12 @@ const PRODUCTS = [{
   precio: 10000, stock: false, destacado: false,
   img: 'https://perforacare.com/cdn/shop/files/Purple-Magic-Toothpaste_Listing_Image-1_pack-of-2.jpg?v=1777535890&width=1080',
   images: ['https://perforacare.com/cdn/shop/files/Purple-Magic-Toothpaste_Listing_Image-1_pack-of-2.jpg?v=1777535890&width=1080','https://uoyou.co.uk/cdn/shop/products/51UR6aOYc-L.jpg?v=1707347711&width=720','https://m.media-amazon.com/images/I/61jAjxY%2BuDL._SL1500_.jpg','https://cdn.shopify.com/s/files/1/0727/4820/4308/files/BaspariTeethColorCorrector_07_1024x1024.jpg?v=1684586050','https://perforacare.com/cdn/shop/files/Purple-Magic-Toothpaste_Listing_Image-3.jpg?v=1777465283&width=1080']
+}, {
+  id: 'ssd-portatil-10tb',
+  nombre: 'Disco SSD Portátil 10 TB con Adaptadores USB-C y USB-A',
+  desc: 'Unidad de almacenamiento externo portátil para guardar y transportar archivos. Capacidad anunciada de 10 TB. Incluye adaptadores USB-C y USB-A para facilitar la conexión con distintos dispositivos compatibles.',
+  precio: 80000, stock: true, destacado: true, nuevo: true,
+  img: 'ssd-portatil-10tb.svg'
 }];
 
 const fmt = n => `${Math.round(Number(n) || 0).toLocaleString('es-ES')} FCFA`;
@@ -110,7 +116,7 @@ function foot() {
     <div class="footer-legal"><p>Privacidad: utilizamos los datos facilitados únicamente para gestionar tu solicitud, contactar contigo y coordinar el pedido y su entrega. No envíes información personal que no sea necesaria.</p><p>Información de compra: los precios se muestran en FCFA. La disponibilidad y las condiciones de entrega se confirman antes de coordinar el envío.</p><p class="copyright">© ${new Date().getFullYear()} BBR™ · Todos los derechos reservados.</p></div>
     <div class="footer-share"><span class="footer-share-kicker">COMPARTE BBR</span><strong>Una buena solución merece ser compartida.</strong><p>Invita a tus amigos y familiares a descubrir nuestra tienda online.</p><button class="footer-share-btn" type="button" data-share-site>↗ Compartir página web</button><small>Soluciones inteligentes. Una vida mejor. 🇬🇶</small></div>
     <div class="footer-founder"><span>Fundador</span><strong>Gabriel Bueriberi</strong></div>
-    <div class="footer-credits" aria-label="Colaboradores BBR"><span>Con la colaboración de</span><p>Juan José Nguema Alene <i>·</i> Adrián Migero Bayo</p></div>
+    <div class="footer-credits" aria-label="Colaboradores BBR"><span>Con la colaboración de</span><p>Juan José Nguema Alene <i>·</i> Adrián Migero Bayo <i>·</i> Florencio Eneme Mangue</p></div>
   </div>`;
 }
 function productImages(p) {
@@ -127,7 +133,7 @@ function productImages(p) {
 }
 function card(p) {
   const accent=p.id==='clip-antirronquidos-silicona'?'#D84A43':'#D4AF37';
-  const offer=p.oferta?'<span class="offer-badge">✦ OFERTA</span>':'<span class="bbr-curated-badge">✧ SELECCIÓN BBR</span>';
+  const offer=p.oferta?'<span class="offer-badge">✦ OFERTA</span>':(p.nuevo?'<span class="bbr-new-badge">✧ NUEVO</span>':'<span class="bbr-curated-badge">✧ SELECCIÓN BBR</span>');
   const prices=p.precioAnterior?'<span class="price-line"><del>'+fmt(p.precioAnterior)+'</del><strong class="price">'+fmt(p.precio)+'</strong></span>':'<span class="price">'+fmt(p.precio)+'</span>';
   const images=productImages(p);
   return `<article class="card product-card bbr-product-tile" data-product="${p.id}" tabindex="0" role="link" aria-label="Abrir ${p.nombre}" style="--product-accent:${accent}">
