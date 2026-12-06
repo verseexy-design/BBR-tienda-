@@ -152,7 +152,7 @@ function bindProductTiles(root=document) {
     card.addEventListener('click',e=>{
       if(e.target.closest('[data-share]'))return;
       const buy=e.target.closest('[data-buy-now]');
-      if(buy){e.preventDefault();e.stopPropagation();const item=prod(buy.dataset.buyNow);if(item&&item.stock){add(item.id,1);location.href='pedido.html';}return;}
+      if(buy){e.preventDefault();e.stopPropagation();return;}
       const nav=e.target.closest('[data-card-prev],[data-card-next]');
       if(nav){
         e.preventDefault();e.stopPropagation();
@@ -181,6 +181,8 @@ function bindProductTiles(root=document) {
     },{passive:true});
   });
 }
+document.addEventListener('click',e=>{const buy=e.target.closest('[data-buy-now]');if(!buy)return;e.preventDefault();e.stopPropagation();const item=prod(buy.dataset.buyNow);if(item&&item.stock){add(item.id,1);location.href='pedido.html';}});
+
 async function shareProduct(id,button) {
   const p=prod(id); if(!p)return;
   const url=new URL(`producto.html?id=${encodeURIComponent(id)}`,location.href).href;
