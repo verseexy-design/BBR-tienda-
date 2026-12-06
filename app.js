@@ -153,7 +153,12 @@ function bindProductTiles(root=document) {
     card.addEventListener('click',e=>{
       if(e.target.closest('[data-share]'))return;
       const buy=e.target.closest('[data-buy-now]');
-      if(buy){e.preventDefault();e.stopPropagation();return;}
+      if(buy){
+        e.preventDefault();e.stopPropagation();
+        const item=prod(buy.dataset.buyNow);
+        if(item&&item.stock){add(item.id,1);location.href='pedido.html';}
+        return;
+      }
       const nav=e.target.closest('[data-card-prev],[data-card-next]');
       if(nav){
         e.preventDefault();e.stopPropagation();
