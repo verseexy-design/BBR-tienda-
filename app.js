@@ -90,7 +90,7 @@ function head() {
     const term=value.trim().toLocaleLowerCase('es');
     if(!term){searchResults.innerHTML='<p>Escribe para encontrar un producto.</p>';return;}
     const matches=PRODUCTS.filter(p=>(p.nombre+' '+p.desc).toLocaleLowerCase('es').includes(term));
-    searchResults.innerHTML=matches.length?matches.map(p=>`<a class="bbr-search-result" href="producto.html?id=${encodeURIComponent(p.id)}"><img src="${p.img}" alt=""><span><b>${p.nombre}</b><small>${fmt(p.precio)}</small></span><i>↗</i></a>`).join(''):'<p>No encontramos productos con ese nombre.</p>';
+    searchResults.innerHTML=matches.length?matches.map(p=>`<a class="bbr-search-result" href="producto.html?id=${encodeURIComponent(p.id)}"><img src="${p.img}" alt="" loading="lazy" decoding="async"><span><b>${p.nombre}</b><small>${fmt(p.precio)}</small></span><i>↗</i></a>`).join(''):'<p>No encontramos productos con ese nombre.</p>';
   };
   searchButton.onclick=()=>{
     setOpen(false);
@@ -139,7 +139,7 @@ function card(p) {
   const images=productImages(p);
   return `<article class="card product-card bbr-product-tile" data-product="${p.id}" tabindex="0" role="link" aria-label="Abrir ${p.nombre}" style="--product-accent:${accent}">
     <div class="bbr-card-gallery" data-card-gallery>
-      ${offer}<img class="bbr-card-image" src="${images[0]}" alt="${p.nombre}" loading="lazy">
+      ${offer}<img class="bbr-card-image" src="${images[0]}" alt="${p.nombre}" loading="lazy" decoding="async">
       ${!p.stock?'<span class="bbr-stock-ribbon">AGOTADO</span>':''}
       ${images.length>1?`<button class="bbr-card-arrow prev" type="button" data-card-prev aria-label="Imagen anterior">‹</button><button class="bbr-card-arrow next" type="button" data-card-next aria-label="Imagen siguiente">›</button><span class="bbr-card-counter">01 / ${String(images.length).padStart(2,'0')}</span><div class="bbr-card-dots">${images.map((_,i)=>'<i class="'+(i===0?'active':'')+'"></i>').join('')}</div>`:''}
     </div>
