@@ -814,3 +814,6 @@ header nav a:hover,header nav a.on{color:#17212a!important;background:linear-gra
  .product-card,.featured-section .bbr-product-tile,.bbr-back-top{animation:none!important;transition:none!important}
  .product-card.is-tapped:after{animation:none!important}
 }
+
+/* BBR · Insignia NUEVO para lanzamientos */
+.bbr-new-badge{position:absolute;z-index:4;left:12px;top:13px;padding:7px 11px;border-radius:999px;background:linear-gradient(135deg,rgba(126,225,239,.95),rgba(57,133,170,.88));color:#071b27;border:1px solid rgba(255,255,255,.8);font:800 8px "DM Sans",sans-serif;letter-spacing:.13em;box-shadow:inset 0 1px rgba(255,255,255,.8),0 6px 20px rgba(0,0,0,.2);backdrop-filter:blur(16px) saturate(180%)}
