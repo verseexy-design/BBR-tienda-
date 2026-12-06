@@ -206,7 +206,7 @@ function qtyBox(el,get,set,min=1) {
   const render=()=>{el.innerHTML=`<button type="button" aria-label="Disminuir cantidad">−</button><span>${get()}</span><button type="button" aria-label="Aumentar cantidad">+</button>`;};
   render();el.onclick=e=>{const button=e.target.closest('button');if(!button)return;const next=get()+(button.textContent.trim()==='+'?1:-1);set(Math.max(min,Math.min(99,next)));render();};
 }
-function homePage(){ const mount=$('#feat'); if(!mount)return; mount.innerHTML=PRODUCTS.map(card).join('')||'<p class="bbr-empty-products">Estamos preparando nuevos productos para BBR.</p>'; bindProductTiles(mount); }
+function homePage(){ const mount=$('#feat'); if(!mount)return; const ordered=[...PRODUCTS].sort((a,b)=>Number(Boolean(b.stock))-Number(Boolean(a.stock))); mount.innerHTML=ordered.map(card).join('')||'<p class="bbr-empty-products">Estamos preparando nuevos productos para BBR.</p>'; bindProductTiles(mount); }
 
 // Animación táctil para móviles: respuesta inmediata al tocar cada producto.
 document.addEventListener('pointerdown',e=>{const card=e.target.closest('.product-card');if(card){const r=card.getBoundingClientRect();card.style.setProperty('--touch-x',((e.clientX-r.left)/r.width*100)+'%');card.style.setProperty('--touch-y',((e.clientY-r.top)/r.height*100)+'%');card.classList.add('is-tapped');}const cartItem=e.target.closest('.bbr-cart-pill');if(cartItem)cartItem.classList.add('is-touched');});
