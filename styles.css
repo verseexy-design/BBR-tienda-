@@ -1195,3 +1195,37 @@ body[data-page="home"] .featured-section .bbr-product-tile.is-tapped{
   body[data-page="home"] .featured-section .bbr-product-tile,
   body[data-page="home"] .featured-section .bbr-card-image{animation:none!important;transition:none!important}
 }
+
+
+/* BBR PERFORMANCE PASS — preserve the visual identity while reducing mobile GPU work */
+html{scroll-behavior:smooth}
+@media (hover:none), (pointer:coarse){
+  .bbr-product-tile,.bbr-card-image,.bbr-product-buy,.bbr-product-tile .share-btn,
+  .featured-section .bbr-product-tile,.featured-section .bbr-card-image{
+    transition:transform .18s ease,border-color .18s ease!important;
+  }
+  .bbr-product-tile:hover,.bbr-product-tile:focus-within,
+  .featured-section .bbr-product-tile:hover,.featured-section .bbr-product-tile:focus-within{
+    transform:none!important;
+  }
+  .bbr-product-tile:hover .bbr-card-image,.bbr-product-tile:focus-within .bbr-card-image,
+  .featured-section .bbr-product-tile:hover .bbr-card-image,
+  .featured-section .bbr-product-tile:focus-within .bbr-card-image{
+    transform:none!important;filter:none!important;
+  }
+}
+@media(min-width:700px){
+  main>section:not(.bbr-hero-offer):not(.hero),
+  main>.w:not(.bbr-ssd-feature){
+    content-visibility:auto;contain-intrinsic-size:auto 650px;
+  }
+}
+.bbr-product-tile{contain:layout paint;backface-visibility:hidden}
+.bbr-card-image{transform:translateZ(0)}
+header{backdrop-filter:blur(5px);-webkit-backdrop-filter:blur(5px)}
+@media(max-width:700px){
+  header{backdrop-filter:none!important;-webkit-backdrop-filter:none!important;background:rgba(11,11,11,.98)!important}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+}
